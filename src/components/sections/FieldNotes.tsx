@@ -23,7 +23,7 @@ const SPECIMENS: Specimen[] = [
     title: "An ancient hill grain",
     body: "Kodo millet has been grown on these terraced Himalayan slopes for thousands of years. It’s hardy, small, and well suited to altitude — and it’s the only grain in the bottle.",
     photo: "millet",
-    alt: "Ears of kodo millet growing on terraced hillsides",
+    alt: "A hillside millet field on terraced slopes in Nepal's Annapurna region",
     data: [
       ["100%", "kodo millet"],
       ["Local", "terraces, Myagdi"],
@@ -36,7 +36,7 @@ const SPECIMENS: Specimen[] = [
     title: "A living starter culture",
     body: "Fermentation begins with marcha — a traditional starter cake made from wild yeasts and local plants, passed down from generation to generation. It’s the same idea behind natural wine and village mezcal: let the place do the work.",
     photo: "marcha",
-    alt: "Marcha starter cakes used to ferment the millet mash",
+    alt: "A round, dried fermentation starter cake, similar in form to marcha",
     data: [
       ["Wild", "yeasts, nothing added"],
       ["Generations", "passed down"],
@@ -49,7 +49,7 @@ const SPECIMENS: Specimen[] = [
     title: "Copper over open fire",
     body: "The fermented mash is distilled in a copper pot heated over a wood fire, the way it’s done in the village. It’s slow work and the batches are small, which is how the spirit stays clean and bright.",
     photo: "still",
-    alt: "A copper pot still heated over an open wood fire",
+    alt: "A woman tending a wood fire under a still, at a village distillery in Nepal",
     data: [
       ["Copper", "pot still"],
       ["Wood", "open fire"],

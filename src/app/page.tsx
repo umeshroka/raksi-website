@@ -1,5 +1,4 @@
 import { AgeGate } from "@/components/AgeGate";
-import { CartDrawer } from "@/components/CartDrawer";
 import { ElevationRail } from "@/components/ElevationRail";
 import { Nav } from "@/components/Nav";
 import { Hero } from "@/components/sections/Hero";
@@ -29,7 +28,6 @@ export default function Home() {
         <Newsletter />
         <Footer />
       </main>
-      <CartDrawer />
     </>
   );
 }

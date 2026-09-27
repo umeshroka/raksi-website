@@ -2,9 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { IconBag, IconMenu, IconMoon, IconSun } from "./Icons";
+import { IconMenu, IconMoon, IconSun } from "./Icons";
 import { useTheme } from "@/lib/useTheme";
-import { countOf, useCart } from "@/lib/cart";
 import styles from "./Nav.module.css";
 
 const LINKS: [label: string, href: string][] = [
@@ -18,10 +17,6 @@ export function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const { toggle } = useTheme();
-
-  const lines = useCart((s) => s.lines);
-  const openCart = useCart((s) => s.setOpen);
-  const count = countOf(lines);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 60);
@@ -75,22 +70,6 @@ export function Nav() {
               <span className={styles.forLight}>
                 <IconMoon />
                 <span className={styles.themeLabel}>NIGHT</span>
-              </span>
-            </button>
-
-            <button
-              type="button"
-              className={styles.iconBtn}
-              onClick={() => openCart(true)}
-              aria-label={
-                count > 0
-                  ? `Open your order, ${count} ${count === 1 ? "bottle" : "bottles"}`
-                  : "Open your order"
-              }
-            >
-              <span className={styles.bagWrap}>
-                <IconBag />
-                {count > 0 && <span className={styles.badge}>{count}</span>}
               </span>
             </button>
 

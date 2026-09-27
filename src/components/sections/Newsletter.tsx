@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Reveal } from "@/components/Reveal";
+import { submitInterest } from "@/lib/interest";
 import styles from "./Newsletter.module.css";
 
 export function Newsletter() {
@@ -15,20 +16,12 @@ export function Newsletter() {
 
     setState("sending");
     setError(null);
-    try {
-      const res = await fetch("/api/newsletter", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
-      });
-      if (!res.ok) {
-        const data: { message?: string } = await res.json().catch(() => ({}));
-        throw new Error(data.message ?? "Something went wrong.");
-      }
+    const result = await submitInterest(email, "newsletter");
+    if (result.ok) {
       setState("done");
-    } catch (err) {
+    } else {
       setState("idle");
-      setError(err instanceof Error ? err.message : "Something went wrong.");
+      setError(result.message);
     }
   };
 

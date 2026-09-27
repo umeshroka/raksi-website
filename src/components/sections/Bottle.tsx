@@ -1,10 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Button } from "@/components/Button";
 import { Photo } from "@/components/Photo";
 import { Reveal } from "@/components/Reveal";
-import { useCart } from "@/lib/cart";
+import { submitInterest } from "@/lib/interest";
 import { PRODUCT, formatPrice } from "@/lib/product";
 import styles from "./Bottle.module.css";
 
@@ -14,21 +14,31 @@ const SPECS: [key: string, value: string][] = [
   ["STILL", "Copper, wood fire"],
 ];
 
+/**
+ * There's no checkout yet — this is a pre-launch interest form, not a buy
+ * flow. It shares its backend (and its recipient) with the newsletter band;
+ * see src/app/api/interest/route.ts.
+ */
 export function Bottle() {
   const [qty, setQty] = useState(1);
-  const add = useCart((s) => s.add);
+  const [email, setEmail] = useState("");
+  const [state, setState] = useState<"idle" | "sending" | "done">("idle");
+  const [error, setError] = useState<string | null>(null);
+  const emailId = useId();
 
-  const addToOrder = () => {
-    add(
-      {
-        id: PRODUCT.id,
-        name: PRODUCT.name,
-        batch: PRODUCT.batch,
-        vol: PRODUCT.vol,
-        price: PRODUCT.price,
-      },
-      qty,
-    );
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email) return;
+
+    setState("sending");
+    setError(null);
+    const result = await submitInterest(email, "bottle", qty);
+    if (result.ok) {
+      setState("done");
+    } else {
+      setState("idle");
+      setError(result.message);
+    }
   };
 
   return (
@@ -65,32 +75,66 @@ export function Bottle() {
             </span>
           </div>
 
-          <div className={styles.buyRow}>
-            <div className={styles.stepper}>
-              <button
-                type="button"
-                className={styles.stepBtn}
-                onClick={() => setQty((q) => Math.max(1, q - 1))}
-                aria-label="Decrease quantity"
-              >
-                −
-              </button>
-              <span className={styles.stepQty} aria-live="polite">
-                {qty}
+          {state === "done" ? (
+            <div className={styles.thanks}>
+              <span className={styles.thanksText}>
+                Thanks — we&rsquo;ll be in touch.
               </span>
-              <button
-                type="button"
-                className={styles.stepBtn}
-                onClick={() => setQty((q) => q + 1)}
-                aria-label="Increase quantity"
-              >
-                +
-              </button>
             </div>
-            <Button onClick={addToOrder} className={styles.addBtn}>
-              Add to order
-            </Button>
-          </div>
+          ) : (
+            <>
+              <form className={styles.buyRow} onSubmit={submit}>
+                <div className={styles.stepper}>
+                  <button
+                    type="button"
+                    className={styles.stepBtn}
+                    onClick={() => setQty((q) => Math.max(1, q - 1))}
+                    aria-label="Decrease quantity"
+                  >
+                    −
+                  </button>
+                  <span className={styles.stepQty} aria-live="polite">
+                    {qty}
+                  </span>
+                  <button
+                    type="button"
+                    className={styles.stepBtn}
+                    onClick={() => setQty((q) => q + 1)}
+                    aria-label="Increase quantity"
+                  >
+                    +
+                  </button>
+                </div>
+
+                <label className="srOnly" htmlFor={emailId}>
+                  Email address
+                </label>
+                <input
+                  id={emailId}
+                  className={styles.emailField}
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="your@email.com"
+                  autoComplete="email"
+                  required
+                />
+
+                <Button
+                  type="submit"
+                  className={styles.interestBtn}
+                  aria-label={`I'm interested in ${qty} ${qty === 1 ? "bottle" : "bottles"}`}
+                >
+                  {state === "sending" ? "Sending…" : "I'm interested"}
+                </Button>
+              </form>
+              {error && (
+                <p className={styles.notice} role="alert">
+                  {error}
+                </p>
+              )}
+            </>
+          )}
 
           <div className={styles.specTable}>
             {SPECS.map(([key, value]) => (

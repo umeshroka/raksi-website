@@ -7,8 +7,8 @@ const FOCUSABLE =
 
 /**
  * Traps Tab focus inside `ref` while `active`, moves focus in on open, restores
- * it on close, and calls `onEscape` for the Esc key. Used by the age gate
- * (without an escape) and the cart drawer.
+ * it on close, and calls `onEscape` for the Esc key. Used by the age gate,
+ * which passes no `onEscape` since it isn't dismissible.
  */
 export function useFocusTrap(
   ref: RefObject<HTMLElement | null>,

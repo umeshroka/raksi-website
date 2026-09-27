@@ -129,9 +129,51 @@
   font-size: 13px;
 }
 
-.addBtn {
-  flex: 1 1 220px;
+.emailField {
+  flex: 1 1 200px;
+  height: 52px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--fg);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  outline: none;
+  min-width: 0;
+}
+
+.emailField::placeholder {
+  color: var(--fg-mute);
+}
+
+.emailField:focus {
+  border-color: var(--crimson);
+}
+
+.interestBtn {
+  flex: 1 1 180px;
   padding: 0 32px;
+}
+
+.notice {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--crimson);
+  margin-top: 14px;
+}
+
+.thanks {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+}
+
+.thanksText {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-style: italic;
+  color: var(--fg);
 }
 
 /* Hairline 3-cell spec table. */
