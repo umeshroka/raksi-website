@@ -1,0 +1,26 @@
+.frame {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: var(--bg2);
+}
+
+.img {
+  object-fit: cover;
+  filter: var(--img-filter);
+  transition: filter 0.4s;
+}
+
+/* Placeholder marker only. TODO(launch): remove with the stock photos. */
+.caption {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.45);
+  padding: 4px 8px;
+}

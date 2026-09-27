@@ -1,0 +1,12 @@
+.press {
+  border-top: 1px solid var(--line);
+  padding: 40px var(--pad-x);
+  text-align: center;
+}
+
+.line {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--fg-mute);
+}

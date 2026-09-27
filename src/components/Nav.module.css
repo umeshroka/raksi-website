@@ -1,0 +1,198 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  height: var(--nav-h);
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition: all 0.4s;
+  display: flex;
+  align-items: center;
+  padding: 0 36px;
+}
+
+/* Applied past 60px of scroll. */
+.scrolled {
+  background: var(--bg);
+  border-bottom-color: var(--line);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.logo {
+  text-decoration: none;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.logoMark {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  color: var(--fg);
+  letter-spacing: 0.02em;
+}
+
+.logoPlace {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.2em;
+  color: var(--crimson);
+}
+
+.links {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+}
+
+.link {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.link:hover {
+  color: var(--crimson);
+}
+
+.actions {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.themeBtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: 1px solid var(--line);
+  padding: 6px 10px;
+  cursor: pointer;
+  color: var(--fg-dim);
+  transition: all 0.2s;
+}
+
+.themeBtn:hover {
+  border-color: var(--crimson);
+  color: var(--crimson);
+}
+
+.themeLabel {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+}
+
+/* The toggle advertises the theme you'd switch TO, and which state that is is
+   driven off [data-theme] rather than React state — the pre-paint script sets
+   the attribute before hydration, so there is no wrong-icon flash on load. */
+.forDark,
+.forLight {
+  display: none;
+  align-items: center;
+  gap: 8px;
+}
+
+:global([data-theme="dark"]) .forDark {
+  display: flex;
+}
+
+:global([data-theme="light"]) .forLight {
+  display: flex;
+}
+
+.iconBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--fg-dim);
+  display: flex;
+  transition: color 0.2s;
+}
+
+.iconBtn:hover {
+  color: var(--crimson);
+}
+
+.bagWrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.badge {
+  position: absolute;
+  top: -7px;
+  right: -9px;
+  background: var(--crimson);
+  color: var(--on-crimson);
+  border-radius: 50%;
+  width: 15px;
+  height: 15px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.menuBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--fg);
+  display: none;
+}
+
+/* Full-screen mobile drawer, slides in from the right. */
+.mobileMenu {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  background: var(--bg);
+  transform: translateX(100%);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+  visibility: hidden;
+}
+
+.mobileMenuOpen {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+.mobileLink {
+  font-family: var(--font-serif);
+  font-size: 44px;
+  font-style: italic;
+  color: var(--fg);
+  text-decoration: none;
+}
+
+@media (max-width: 980px) {
+  .links {
+    display: none;
+  }
+  .menuBtn {
+    display: flex;
+  }
+}

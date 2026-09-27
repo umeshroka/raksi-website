@@ -1,0 +1,66 @@
+.rail {
+  position: fixed;
+  left: 28px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  pointer-events: none;
+}
+
+.vertical {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: var(--fg-mute);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.track {
+  width: 1px;
+  height: 120px;
+  background: linear-gradient(to top, var(--crimson), var(--line));
+  position: relative;
+}
+
+.tick {
+  position: absolute;
+  left: -3px;
+  width: 7px;
+  height: 1px;
+  background: var(--fg-mute);
+}
+
+.marker {
+  position: absolute;
+  left: -4px;
+  width: 9px;
+  height: 2px;
+  background: var(--crimson);
+  transition: top 0.1s linear;
+}
+
+.readout {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--crimson);
+  font-variant-numeric: tabular-nums;
+}
+
+.zone {
+  composes: vertical;
+  font-size: 8px;
+  letter-spacing: 0.18em;
+  white-space: nowrap;
+}
+
+@media (max-width: 980px) {
+  .rail {
+    display: none;
+  }
+}

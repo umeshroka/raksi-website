@@ -1,0 +1,38 @@
+.band {
+  position: relative;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.card {
+  text-align: center;
+  background: var(--card);
+  padding: 28px 44px;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.place {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.24em;
+  color: var(--crimson);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: clamp(24px, 3.2vw, 40px);
+  font-style: italic;
+  font-weight: 400;
+}
