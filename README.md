@@ -130,11 +130,6 @@ Poon Hill at sunrise, was authentic but full of tourists in bright gear).
 
 ## ⚠️ Before launch
 
-- [ ] **Confirm volume and ABV.** The bottle label (the real photo now on the
-      page) reads **330ml · 8% ALC/VOL** — the page copy still says **750ml ·
-      42% ABV** (`src/lib/product.ts`, plus the mono meta line and spec table
-      in `sections/Bottle.tsx`). These read as two different products; worth
-      settling which is correct before anyone reads closely.
 - [ ] **Replace the hero photo with RAKSI's own.** Everything else in
       `src/lib/photos.ts` is either the real bottle or a real (if borrowed)
       photo of the right subject — see `CREDITS.md`. Once real photography
