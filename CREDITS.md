@@ -33,5 +33,8 @@ Author: Rainer Haeßner ·
 
 ---
 
-Hero, bottle, and product photos are still unrelated Unsplash stock (see
-`src/lib/photos.ts`) — real RAKSI photography is the only real fix for those.
+`public/images/raksi-bottle.png` is the real RAKSI bottle, supplied directly —
+no external license needed.
+
+The hero photo is still unrelated Unsplash stock (see `src/lib/photos.ts`) —
+real RAKSI photography is the only real fix for that one.

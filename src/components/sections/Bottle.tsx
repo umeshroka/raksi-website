@@ -51,7 +51,6 @@ export function Bottle() {
               alt="A bottle of Raksi, a clear Himalayan spirit"
               height={620}
               sizes="(max-width: 980px) 84vw, 46vw"
-              caption="placeholder · replace with bottle shot"
             />
             <div className={styles.batchChip}>{PRODUCT.batch.toUpperCase()}</div>
           </div>

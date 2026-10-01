@@ -43,7 +43,6 @@ export function Hero() {
             height={560}
             sizes="(max-width: 980px) 84vw, 42vw"
             priority
-            caption="placeholder · replace with hero photo"
           />
         </div>
       </div>

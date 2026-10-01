@@ -27,16 +27,21 @@ of silently dropping them.
 ```
 src/
   app/
-    layout.tsx      fonts, metadata, pre-paint theme script
-    page.tsx        assembles the sections in order
-    globals.css     theme tokens, reset, paper grain, shared type utilities
-    icon.svg        favicon
-    api/interest/   the one signup endpoint — see below
+    layout.tsx           fonts, metadata, pre-paint theme script, Organization JSON-LD
+    page.tsx             assembles the sections in order, Product JSON-LD
+    globals.css          theme tokens, reset, paper grain, shared type utilities
+    icon.svg             favicon
+    opengraph-image.tsx  social share image (OG)
+    twitter-image.tsx    social share image (Twitter Card)
+    sitemap.ts           sitemap.xml
+    robots.ts            robots.txt
+    api/interest/        the one signup endpoint — see below
   components/       Nav, AgeGate, ElevationRail, Button, Photo, Reveal, Topo,
                     Icons  (+ a .module.css beside each)
     sections/       Hero → Statement → FieldNotes → Terraces → Serve →
                     Bottle → Press → Newsletter → Footer
-  lib/              product data, photo map, interest-submission helper, hooks
+  lib/              product data, photo map, interest-submission helper,
+                    social-image renderer, site URL constant, hooks
 ```
 
 ### The interest list
@@ -95,28 +100,58 @@ every photo, and `prefers-reduced-motion` honoured by both the CSS and the
 `Reveal` observer.
 
 ## Photos
-Four of the placeholder photos (Myagdi terraces, a millet field, a
-fermentation starter cake, a village still) are real, openly-licensed
+`product` is the real RAKSI bottle. Four more (Myagdi terraces, a millet
+field, a fermentation starter cake, a village still) are real, openly-licensed
 photography of the right subject — not RAKSI's own, but not generic stock
-either. Sources and licenses are in `CREDITS.md`. Hero, bottle, and product
-are still unrelated Unsplash stock.
+either. Sources and licenses are in `CREDITS.md`. `hero` is still unrelated
+Unsplash stock — kept deliberately, since nothing closer turned up that fit
+the brand's quiet, unhyped tone (a real Myagdi photo that was tried instead,
+Poon Hill at sunrise, was authentic but full of tourists in bright gear).
+
+## SEO
+- **Metadata** (`app/layout.tsx`): title template, description, keywords,
+  canonical link, Open Graph + Twitter Card tags — all driven by
+  `metadataBase`, which comes from `NEXT_PUBLIC_SITE_URL` (see `.env.example`).
+  It's not a secret; set it once there's a real domain, in `.env.local` or in
+  Vercel's project settings. Unset, everything still works against
+  `localhost` so dev and `next build` are never blocked by it.
+- **Social image** (`app/opengraph-image.tsx`, `app/twitter-image.tsx`): one
+  shared renderer (`lib/social-image.tsx`) generates a 1200×630 PNG with the
+  real bottle photo at request time, via `next/og`. Both files exist because
+  Next treats Open Graph and Twitter images as separate conventions — a
+  renderer behind only one of them leaves the other with no image.
+- **Structured data**: an `Organization` JSON-LD block in the layout, a
+  `Product` block on the page (`app/page.tsx`) next to the Bottle section it
+  describes. The product's `offers.availability` is deliberately
+  `PreOrder`, not `InStock` — there's no checkout yet, and `InStock` would
+  overstate what the site can actually do.
+- **Crawling**: `app/sitemap.ts` and `app/robots.ts` use the Next.js file
+  conventions — both resolve against the same `NEXT_PUBLIC_SITE_URL`.
 
 ## ⚠️ Before launch
 
-- [ ] **Replace all placeholder photography with RAKSI's own.** Sources are in
-      `src/lib/photos.ts` (see `CREDITS.md` for what's there now); required
-      crops are listed in the handoff README. Then delete the
-      `caption="placeholder · …"` props (Hero, Terraces, Bottle) and the
-      `remotePatterns` entries in `next.config.ts`.
+- [ ] **Confirm volume and ABV.** The bottle label (the real photo now on the
+      page) reads **330ml · 8% ALC/VOL** — the page copy still says **750ml ·
+      42% ABV** (`src/lib/product.ts`, plus the mono meta line and spec table
+      in `sections/Bottle.tsx`). These read as two different products; worth
+      settling which is correct before anyone reads closely.
+- [ ] **Replace the hero photo with RAKSI's own.** Everything else in
+      `src/lib/photos.ts` is either the real bottle or a real (if borrowed)
+      photo of the right subject — see `CREDITS.md`. Once real photography
+      exists, also drop the `remotePatterns` entry for `images.unsplash.com`
+      in `next.config.ts`.
 - [ ] **Build a real checkout** once there's an actual batch to sell —
       Stripe Checkout or the Shopify Storefront API, both suggested in the
       original handoff. Price should stay server-side (`lib/product.ts`),
       the way `/api/interest` already treats quantity as untrusted input.
+      Update the Product JSON-LD's `offers.availability` to `InStock` once
+      that's live.
 - [ ] **Wire the interest list** — see above; needs a Resend account and a
       verified sending domain to accept signups from anyone but you.
+- [ ] **Set `NEXT_PUBLIC_SITE_URL`** to the real domain once one exists —
+      see "SEO" above.
 - [ ] Age-restricted alcohol shipping rules by region; tax/duty for shipments
       from Kathmandu.
-- [ ] Confirm price and volume/ABV (`src/lib/product.ts`).
 - [ ] Confirm the CNN Travel mention wording with legal (`sections/Press.tsx`).
 - [ ] Real destinations for the footer's remaining `#` links, and the legal
       pages behind them (age policy, privacy, terms, responsible drinking).

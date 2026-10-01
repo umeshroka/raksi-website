@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, Instrument_Serif, Space_Mono } from "next/font/google";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -24,16 +25,45 @@ const spaceMono = Space_Mono({
   display: "swap",
 });
 
+const TITLE = "RAKSI — Himalayan Spirit";
+const DESCRIPTION =
+  "Wild-fermented kodo millet spirit, distilled in copper over wood fire. Small batches from Myagdi, Nepal, at 2,600 metres.";
+
 export const metadata: Metadata = {
-  title: "RAKSI — Himalayan Spirit",
-  description:
-    "Wild-fermented kodo millet spirit, distilled in copper over wood fire. Small batches from Myagdi, Nepal, at 2,600 metres.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: TITLE,
+    template: `%s · ${SITE_NAME}`,
+  },
+  description: DESCRIPTION,
+  keywords: [
+    "raksi",
+    "Nepali spirit",
+    "Himalayan spirit",
+    "kodo millet spirit",
+    "Nepal alcohol",
+    "Myagdi",
+    "traditional Nepali raksi",
+  ],
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
-    title: "RAKSI — Himalayan Spirit",
-    description:
-      "Wild-fermented kodo millet spirit, distilled in copper over wood fire. Small batches from Myagdi, Nepal.",
+    title: TITLE,
+    description: DESCRIPTION,
+    url: SITE_URL,
+    siteName: SITE_NAME,
     type: "website",
-    locale: "en",
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
 };
 
@@ -48,6 +78,16 @@ export const viewport: Viewport = {
 // Kept as a string literal: it must be inline and synchronous.
 const THEME_BOOTSTRAP = `(function(){try{var t=localStorage.getItem("rx_theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();`;
 
+// Site-wide identity. Product-specific structured data lives on the page
+// itself (src/app/page.tsx), next to the Bottle section it describes.
+const ORGANIZATION_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: SITE_NAME,
+  url: SITE_URL,
+  description: DESCRIPTION,
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
@@ -60,6 +100,10 @@ export default function RootLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOTSTRAP }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION_JSON_LD) }}
+        />
       </head>
       <body>{children}</body>
     </html>

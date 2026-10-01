@@ -152,6 +152,7 @@
 
 .interestBtn {
   flex: 1 1 180px;
+  height: 52px;
   padding: 0 32px;
 }
 

@@ -14,14 +14,9 @@ const SERVES: [temp: string, title: string, body: string][] = [
     "Traditional in the cold months. Heat brings the aromatics forward. Serve in a small cup.",
   ],
   [
-    "CHILLED",
-    "From the fridge",
-    "Softer and quieter. The edges round off and it drinks lighter.",
-  ],
-  [
-    "ON ICE",
-    "A single cube",
-    "Slowly opens up as the ice melts. A little softer with each sip.",
+    "CHILLED OR ON ICE",
+    "Cold, either way",
+    "Softer and quieter from the fridge, or over a single cube — it opens up a little more as the ice melts.",
   ],
 ];
 

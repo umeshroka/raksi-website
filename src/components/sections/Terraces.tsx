@@ -10,7 +10,6 @@ export function Terraces() {
         alt="A wide view of terraced hillsides in Myagdi District, Nepal"
         height={460}
         sizes="100vw"
-        caption="placeholder · Myagdi terraces"
       />
       <div className={styles.overlay}>
         <Reveal className={styles.card}>
