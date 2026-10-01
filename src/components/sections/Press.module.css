@@ -9,4 +9,10 @@
   font-size: 10px;
   letter-spacing: 0.16em;
   color: var(--fg-mute);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.line:hover {
+  color: var(--crimson);
 }

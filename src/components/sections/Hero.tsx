@@ -3,12 +3,7 @@ import { Photo } from "@/components/Photo";
 import { Topo } from "@/components/Topo";
 import styles from "./Hero.module.css";
 
-const PROCESS = [
-  "KODO MILLET",
-  "WILD FERMENTED",
-  "COPPER POT · WOOD FIRE",
-  "NOTHING ADDED",
-];
+const PROCESS = ["KODO MILLET", "WILD FERMENTED", "COPPER POT · WOOD FIRE"];
 
 export function Hero() {
   return (

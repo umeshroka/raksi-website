@@ -2,8 +2,9 @@ import Link from "next/link";
 import styles from "./Footer.module.css";
 
 /**
- * In-page anchors point at real sections. TODO(launch): the remaining `#` links
- * need real destinations (shipping, returns, age policy, privacy, gifting).
+ * Only in-page anchors with somewhere real to go. TODO(launch): once there's
+ * a real checkout and legal pages, bring back a Shipping/Returns/Age
+ * Policy/Privacy column rather than linking those to nothing.
  */
 const COLUMNS: [heading: string, links: [label: string, href: string][]][] = [
   [
@@ -11,7 +12,6 @@ const COLUMNS: [heading: string, links: [label: string, href: string][]][] = [
     [
       ["The Bottle", "#bottle"],
       ["How to Serve", "#serve"],
-      ["Gift a Bottle", "#"],
     ],
   ],
   [
@@ -19,16 +19,6 @@ const COLUMNS: [heading: string, links: [label: string, href: string][]][] = [
     [
       ["Origin", "#origin"],
       ["Field Notes", "#notes"],
-      ["Visit Myagdi", "#"],
-    ],
-  ],
-  [
-    "Info",
-    [
-      ["Shipping", "#"],
-      ["Returns", "#"],
-      ["Age Policy", "#"],
-      ["Privacy", "#"],
     ],
   ],
 ];
