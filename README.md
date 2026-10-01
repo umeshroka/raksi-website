@@ -67,11 +67,13 @@ verify a domain to accept signups from the public. Set the real values in
 `.env.local` yourself rather than pasting the API key into a prompt — it's
 git-ignored and never gets checked in.
 
-Verify a **different** subdomain from the site itself — e.g.
-`mail.raksi.myagdi.io`, not `raksi.myagdi.io`. DNS doesn't allow other records
-to coexist at a name that already has a CNAME, and `raksi.myagdi.io` will
-carry the CNAME pointing at Vercel; Resend's SPF/DKIM/MX records need a name
-of their own. `RESEND_FROM` would then be something like
+Resend's own records nest under whatever domain you register with them (e.g.
+`send.raksi.myagdi.io`, `resend._domainkey.raksi.myagdi.io`), so there's no
+actual DNS conflict with the site's own `raksi.myagdi.io` CNAME — different
+names, same zone. Still, Resend's stated best practice is to verify a
+dedicated subdomain (e.g. `mail.raksi.myagdi.io`) rather than a domain already
+serving a website, purely to keep sending reputation isolated — nothing to do
+with Vercel. `RESEND_FROM` would then be something like
 `RAKSI <hello@mail.raksi.myagdi.io>`. `NOTIFY_EMAIL` has no such constraint —
 it's just the inbox you already check, on any domain.
 
@@ -136,20 +138,40 @@ Poon Hill at sunrise, was authentic but full of tourists in bright gear).
 - **Crawling**: `app/sitemap.ts` and `app/robots.ts` use the Next.js file
   conventions — both resolve against the same `NEXT_PUBLIC_SITE_URL`.
 
+## Deploy
+
+- GitHub: [umeshroka/raksi-website](https://github.com/umeshroka/raksi-website)
+  (private). Vercel is connected to it — every push to `main` deploys.
+- Vercel project: `umeshrokas-projects/raksi-website`, live at
+  https://raksi-website.vercel.app. `NEXT_PUBLIC_SITE_URL` is already set
+  there to `https://raksi.myagdi.io` for Production.
+- Custom domain `raksi.myagdi.io` is added to the Vercel project and waiting
+  on the Cloudflare DNS record below.
+
 ## ⚠️ Before launch
 
 ### Deploy & domain
-- [ ] **Point `raksi.myagdi.io` at Vercel.** Add a CNAME record in Cloudflare
-      — exact target is in the Vercel project's Domains tab once the domain
-      is added there. Set the record to **DNS only** (grey cloud, not
-      proxied) so Vercel can issue its own TLS certificate.
-- [ ] **Set `NEXT_PUBLIC_SITE_URL=https://raksi.myagdi.io`** in the Vercel
-      project's Environment Variables. Drives canonical links, sitemap.xml,
-      robots.txt, and the OG/Twitter image URLs — see "SEO" above.
+- [ ] **Add the DNS record in Cloudflare** for the `myagdi.io` zone:
+
+  | Type | Name | Target | Proxy |
+  |---|---|---|---|
+  | CNAME | `raksi` | `b065a06b7bb9c001.vercel-dns-017.com` | **DNS only** (grey cloud) |
+
+  Easiest path: Vercel supports one-click setup via Cloudflare's Domain
+  Connect — open
+  https://vercel.com/api/v9/projects/prj_IMMcTziUVpoBxKXTjBRc5lLeTunm/domains/raksi.myagdi.io/domain-connect/apply?teamId=team_sMFXTvS4u1nZha11JKpcCMa3
+  while logged into Cloudflare and approve it; that adds the exact record
+  above for you. Proxy must be off ("DNS only") so Vercel can issue its own
+  TLS certificate — Domain Connect sets this correctly on its own.
+  Afterward, `vercel domains verify raksi.myagdi.io` confirms it (or just
+  wait — Vercel emails you once it's live, usually within minutes).
 - [ ] **Set the Resend env vars in Vercel** (`RESEND_API_KEY`, `NOTIFY_EMAIL`,
       `RESEND_FROM`) — see "Wire the interest list" above. Nothing in
       `.env.local` reaches Vercel automatically; it's a separate, git-ignored
-      file by design.
+      file by design. Add them at
+      https://vercel.com/umeshrokas-projects/raksi-website/settings/environment-variables,
+      or run `vercel env add <NAME> production` locally (prompts for the
+      value, never prints it to the terminal history).
 
 ### Commerce
 - [ ] **Build a real checkout** once there's an actual batch to sell —
