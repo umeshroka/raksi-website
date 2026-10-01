@@ -67,6 +67,14 @@ verify a domain to accept signups from the public. Set the real values in
 `.env.local` yourself rather than pasting the API key into a prompt — it's
 git-ignored and never gets checked in.
 
+Verify a **different** subdomain from the site itself — e.g.
+`mail.raksi.myagdi.io`, not `raksi.myagdi.io`. DNS doesn't allow other records
+to coexist at a name that already has a CNAME, and `raksi.myagdi.io` will
+carry the CNAME pointing at Vercel; Resend's SPF/DKIM/MX records need a name
+of their own. `RESEND_FROM` would then be something like
+`RAKSI <hello@mail.raksi.myagdi.io>`. `NOTIFY_EMAIL` has no such constraint —
+it's just the inbox you already check, on any domain.
+
 ### Theming
 Every colour is a CSS custom property redefined under `[data-theme="dark|light"]`
 in `globals.css`. Nothing hardcodes a colour except the newsletter input, which
@@ -130,23 +138,43 @@ Poon Hill at sunrise, was authentic but full of tourists in bright gear).
 
 ## ⚠️ Before launch
 
-- [ ] **Replace the hero photo with RAKSI's own.** Everything else in
-      `src/lib/photos.ts` is either the real bottle or a real (if borrowed)
-      photo of the right subject — see `CREDITS.md`. Once real photography
-      exists, also drop the `remotePatterns` entry for `images.unsplash.com`
-      in `next.config.ts`.
+### Deploy & domain
+- [ ] **Point `raksi.myagdi.io` at Vercel.** Add a CNAME record in Cloudflare
+      — exact target is in the Vercel project's Domains tab once the domain
+      is added there. Set the record to **DNS only** (grey cloud, not
+      proxied) so Vercel can issue its own TLS certificate.
+- [ ] **Set `NEXT_PUBLIC_SITE_URL=https://raksi.myagdi.io`** in the Vercel
+      project's Environment Variables. Drives canonical links, sitemap.xml,
+      robots.txt, and the OG/Twitter image URLs — see "SEO" above.
+- [ ] **Set the Resend env vars in Vercel** (`RESEND_API_KEY`, `NOTIFY_EMAIL`,
+      `RESEND_FROM`) — see "Wire the interest list" above. Nothing in
+      `.env.local` reaches Vercel automatically; it's a separate, git-ignored
+      file by design.
+
+### Commerce
 - [ ] **Build a real checkout** once there's an actual batch to sell —
       Stripe Checkout or the Shopify Storefront API, both suggested in the
       original handoff. Price should stay server-side (`lib/product.ts`),
       the way `/api/interest` already treats quantity as untrusted input.
       Update the Product JSON-LD's `offers.availability` to `InStock` once
       that's live.
-- [ ] **Wire the interest list** — see above; needs a Resend account and a
-      verified sending domain to accept signups from anyone but you.
-- [ ] **Set `NEXT_PUBLIC_SITE_URL`** to the real domain once one exists —
-      see "SEO" above.
+- [ ] Confirm the $64 price (`src/lib/product.ts`) — never explicitly
+      confirmed, just carried over from the design handoff.
 - [ ] Age-restricted alcohol shipping rules by region; tax/duty for shipments
       from Kathmandu.
+
+### Content & legal
+- [ ] Legal copy: age policy, privacy, terms, a responsible-drinking line per
+      market. The footer intentionally has nowhere for these to link yet
+      (see `sections/Footer.tsx`) — add the column back once the pages exist.
 - [ ] Confirm the CNN Travel mention wording with legal (`sections/Press.tsx`).
-- [ ] Real destinations for the footer's remaining `#` links, and the legal
-      pages behind them (age policy, privacy, terms, responsible drinking).
+- [ ] Real marcha starter-cake photo, if one turns up — the current one is a
+      Korean nuruk cake, the closest real match found but not the real thing
+      (see `CREDITS.md`).
+
+### Photography
+- [ ] **Replace the hero photo with RAKSI's own.** Everything else in
+      `src/lib/photos.ts` is either the real bottle or a real (if borrowed)
+      photo of the right subject — see `CREDITS.md`. Once real photography
+      exists, also drop the `remotePatterns` entry for `images.unsplash.com`
+      in `next.config.ts`.
