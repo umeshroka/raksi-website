@@ -1,8 +1,9 @@
 # RAKSI — Himalayan Spirit
 
 One-page marketing site for RAKSI, built from `design_handoff_raksi_website/`.
-Pre-launch: there's no checkout, just a single "I'm interested" / newsletter
-signup that emails the team.
+Live at **[raksi.myagdi.io](https://raksi.myagdi.io)**. Pre-launch: there's no
+checkout, just a single "I'm interested" / newsletter signup that emails the
+team — see "The interest list" below.
 
 **Stack:** Next.js 16 (App Router) · React 19 · TypeScript · CSS Modules with CSS
 custom properties · Resend (interest/newsletter email) · `next/font` · `next/image`.
@@ -16,11 +17,6 @@ npm run build      # production build
 npm start          # serve the production build
 npm run typecheck
 ```
-
-To actually receive signups, copy `.env.example` to `.env.local` and fill in
-your own Resend values — see "Wire the interest list" below. Without it,
-`/api/interest` still validates submissions but returns a clear 503 instead
-of silently dropping them.
 
 ## How it's put together
 
@@ -59,23 +55,26 @@ one email **to you** via Resend — there's no database or stored list yet, just
 an inbox notification per submission. If volume ever outgrows an inbox, that
 route is the one place to add real persistence (a sheet, Airtable, a DB).
 
-**Wire the interest list:** copy `.env.example` to `.env.local` and set
-`RESEND_API_KEY` (from your Resend account), `NOTIFY_EMAIL` (where signups
-land), and `RESEND_FROM`. Until you verify your own sending domain in Resend,
-`onboarding@resend.dev` can only send *to* the email on your Resend account —
-verify a domain to accept signups from the public. Set the real values in
-`.env.local` yourself rather than pasting the API key into a prompt — it's
-git-ignored and never gets checked in.
+**Live in production** (`raksi.myagdi.io`) already — `RESEND_API_KEY`,
+`NOTIFY_EMAIL`, and `RESEND_FROM` are set in Vercel, the domain `raksi.myagdi.io`
+is verified in Resend (DKIM, SPF/MX, all green), and both forms were tested
+end to end with real emails landing in the inbox. Nothing left to configure
+there — this is about running it **locally**.
 
-Resend's own records nest under whatever domain you register with them (e.g.
-`send.raksi.myagdi.io`, `resend._domainkey.raksi.myagdi.io`), so there's no
-actual DNS conflict with the site's own `raksi.myagdi.io` CNAME — different
-names, same zone. Still, Resend's stated best practice is to verify a
-dedicated subdomain (e.g. `mail.raksi.myagdi.io`) rather than a domain already
-serving a website, purely to keep sending reputation isolated — nothing to do
-with Vercel. `RESEND_FROM` would then be something like
-`RAKSI <hello@mail.raksi.myagdi.io>`. `NOTIFY_EMAIL` has no such constraint —
-it's just the inbox you already check, on any domain.
+**For local dev:** copy `.env.example` to `.env.local` and set
+`RESEND_API_KEY` (from your Resend account), `NOTIFY_EMAIL` (where signups
+land), and `RESEND_FROM="RAKSI <hello@raksi.myagdi.io>"` — same values as
+production, or your own test domain. Set the real values in `.env.local`
+yourself rather than pasting the API key into a prompt — it's git-ignored and
+never gets checked in. Without it, `/api/interest` still validates
+submissions but returns a clear 503 instead of silently dropping them.
+
+(For the record: Resend's own records nest under whatever domain you register
+with them — `send.raksi.myagdi.io`, `resend._domainkey.raksi.myagdi.io` — so
+there's no DNS conflict with the site's own `raksi.myagdi.io` CNAME, different
+names in the same zone. Resend's stated best practice is a dedicated
+subdomain, purely for sending-reputation isolation; this project verified the
+bare domain instead, which works identically.)
 
 ### Theming
 Every colour is a CSS custom property redefined under `[data-theme="dark|light"]`
@@ -142,36 +141,18 @@ Poon Hill at sunrise, was authentic but full of tourists in bright gear).
 
 - GitHub: [umeshroka/raksi-website](https://github.com/umeshroka/raksi-website)
   (private). Vercel is connected to it — every push to `main` deploys.
-- Vercel project: `umeshrokas-projects/raksi-website`, live at
-  https://raksi-website.vercel.app. `NEXT_PUBLIC_SITE_URL` is already set
-  there to `https://raksi.myagdi.io` for Production.
-- Custom domain `raksi.myagdi.io` is added to the Vercel project and waiting
-  on the Cloudflare DNS record below.
+- Vercel project: `umeshrokas-projects/raksi-website`. `.vercel.app` preview
+  alias: https://raksi-website.vercel.app.
+- **Production: [raksi.myagdi.io](https://raksi.myagdi.io)** — DNS verified
+  (CNAME `raksi` → `b065a06b7bb9c001.vercel-dns-017.com`, DNS-only/unproxied,
+  in the `myagdi.io` Cloudflare zone), `NEXT_PUBLIC_SITE_URL` set for
+  Production.
+- Resend: domain `raksi.myagdi.io` verified (DKIM, SPF/MX all green),
+  `RESEND_API_KEY` / `NOTIFY_EMAIL` / `RESEND_FROM` set in Vercel. Both forms
+  tested end to end on production — real emails confirmed landing in the
+  inbox.
 
 ## ⚠️ Before launch
-
-### Deploy & domain
-- [ ] **Add the DNS record in Cloudflare** for the `myagdi.io` zone:
-
-  | Type | Name | Target | Proxy |
-  |---|---|---|---|
-  | CNAME | `raksi` | `b065a06b7bb9c001.vercel-dns-017.com` | **DNS only** (grey cloud) |
-
-  Easiest path: Vercel supports one-click setup via Cloudflare's Domain
-  Connect — open
-  https://vercel.com/api/v9/projects/prj_IMMcTziUVpoBxKXTjBRc5lLeTunm/domains/raksi.myagdi.io/domain-connect/apply?teamId=team_sMFXTvS4u1nZha11JKpcCMa3
-  while logged into Cloudflare and approve it; that adds the exact record
-  above for you. Proxy must be off ("DNS only") so Vercel can issue its own
-  TLS certificate — Domain Connect sets this correctly on its own.
-  Afterward, `vercel domains verify raksi.myagdi.io` confirms it (or just
-  wait — Vercel emails you once it's live, usually within minutes).
-- [ ] **Set the Resend env vars in Vercel** (`RESEND_API_KEY`, `NOTIFY_EMAIL`,
-      `RESEND_FROM`) — see "Wire the interest list" above. Nothing in
-      `.env.local` reaches Vercel automatically; it's a separate, git-ignored
-      file by design. Add them at
-      https://vercel.com/umeshrokas-projects/raksi-website/settings/environment-variables,
-      or run `vercel env add <NAME> production` locally (prompts for the
-      value, never prints it to the terminal history).
 
 ### Commerce
 - [ ] **Build a real checkout** once there's an actual batch to sell —
