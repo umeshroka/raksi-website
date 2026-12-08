@@ -13,8 +13,7 @@ import { Footer } from "@/components/sections/Footer";
 import { PRODUCT } from "@/lib/product";
 import { SITE_URL } from "@/lib/site";
 
-// "PreOrder" rather than "InStock": there's no checkout yet (see
-// api/interest/route.ts), so InStock would overstate what the site can do.
+// No "offers" block: the price is not shown anywhere until Batch Nº 1 launches.
 const PRODUCT_JSON_LD = {
   "@context": "https://schema.org",
   "@type": "Product",
@@ -23,13 +22,6 @@ const PRODUCT_JSON_LD = {
   description: PRODUCT.notes,
   sku: PRODUCT.id,
   brand: { "@type": "Brand", name: "RAKSI" },
-  offers: {
-    "@type": "Offer",
-    url: SITE_URL,
-    priceCurrency: "USD",
-    price: PRODUCT.price,
-    availability: "https://schema.org/PreOrder",
-  },
 };
 
 export default function Home() {
