@@ -5,7 +5,7 @@ import { Button } from "@/components/Button";
 import { Photo } from "@/components/Photo";
 import { Reveal } from "@/components/Reveal";
 import { submitInterest } from "@/lib/interest";
-import { PRODUCT, formatPrice } from "@/lib/product";
+import { PRODUCT } from "@/lib/product";
 import styles from "./Bottle.module.css";
 
 const SPECS: [key: string, value: string][] = [
@@ -68,10 +68,7 @@ export function Bottle() {
           </div>
 
           <div className={styles.priceRow}>
-            <span className={styles.price}>{formatPrice(PRODUCT.price)}</span>
-            <span className={styles.priceMeta}>
-              per bottle · ships from Kathmandu
-            </span>
+            <span className={styles.priceMeta}>From Nepal</span>
           </div>
 
           {state === "done" ? (

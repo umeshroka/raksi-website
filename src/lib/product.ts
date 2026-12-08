@@ -1,9 +1,8 @@
-/** The single SKU. TODO(launch): confirm price. */
+/** The single SKU. No price on the site until Batch Nº 1 launches. */
 export const PRODUCT = {
   id: "raksi-330",
   name: "Raksi",
   sub: "Kodo millet · wild fermented · copper pot",
-  price: 64,
   vol: "330ml · 20% ABV",
   batch: "Batch Nº 1",
   notes:
@@ -11,5 +10,3 @@ export const PRODUCT = {
 } as const;
 
 export type Product = typeof PRODUCT;
-
-export const formatPrice = (n: number) => `$${n.toFixed(0)}`;

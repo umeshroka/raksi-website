@@ -57,7 +57,7 @@ export function Footer() {
 
         <div className={styles.bottom}>
           <span className={styles.bottomLine}>
-            © 2026 RAKSI. PLEASE DRINK RESPONSIBLY. 21+
+            © 2026 RAKSI. PLEASE DRINK RESPONSIBLY. 18+
           </span>
           <span className={styles.bottomLine}>
             28.36°N 83.57°E — MYAGDI, NEPAL
