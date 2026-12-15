@@ -36,7 +36,7 @@ const SPECIMENS: Specimen[] = [
     title: "A living starter culture",
     body: "Fermentation begins with marcha — a traditional starter cake made from wild yeasts and local plants, passed down from generation to generation. It’s the same idea behind natural wine and village mezcal: let the place do the work.",
     photo: "marcha",
-    alt: "A round, dried fermentation starter cake, similar in form to marcha",
+    alt: "A pencil drawing of three round marcha starter cakes",
     data: [
       ["Wild", "yeasts, nothing added"],
       ["Generations", "passed down"],

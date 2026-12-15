@@ -25,9 +25,8 @@
       market. The footer intentionally has nowhere for these to link yet
       (see `sections/Footer.tsx`) — add the column back once the pages exist.
 - [ ] Confirm the CNN Travel mention wording with legal (`sections/Press.tsx`).
-- [ ] Real marcha starter-cake photo, if one turns up — the current one is a
-      Korean nuruk cake, the closest real match found but not the real thing
-      (see `CREDITS.md`).
+- [x] Marcha: the Korean nuruk photo is replaced by RAKSI's own drawn
+      marcha illustration (see `CREDITS.md`).
 
 ## Photography
 - [ ] **Replace the hero photo with RAKSI's own.** Everything else in
